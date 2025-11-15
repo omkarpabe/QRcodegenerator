@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator with Logo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔲 QR Code Generator</h1>
+            <p>Create custom QR codes with your logo - completely free!</p>
+        </div>
+        
+        <div class="content">
+            <div id="libraryStatus" class="library-status loading">
+                📦 Loading QR Code library...
+            </div>
+            
+            <form id="qrForm">
+                <div class="form-group">
+                    <label for="textInput">Enter Text or URL:</label>
+                    <textarea id="textInput" placeholder="Enter the text or URL you want to encode..." required></textarea>
+                    <div id="textError" class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="logoUpload">Upload Logo (Optional):</label>
+                    <div class="file-upload">
+                        <input type="file" id="logoUpload" accept="image/*">
+                        <label for="logoUpload" class="file-upload-label">
+                            📁 Click to upload logo image (PNG, JPG, GIF)
+                        </label>
+                    </div>
+                    <div class="logo-preview" id="logoPreview"></div>
+                    <div id="logoError" class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Logo Size:</label>
+                    <div class="logo-size-controls">
+                        <div class="size-option">
+                            <input type="radio" id="sizeSmall" name="logoSize" value="small" checked>
+                            <label for="sizeSmall">Small</label>
+                        </div>
+                        <div class="size-option">
+                            <input type="radio" id="sizeMedium" name="logoSize" value="medium">
+                            <label for="sizeMedium">Medium</label>
+                        </div>
+                        <div class="size-option">
+                            <input type="radio" id="sizeLarge" name="logoSize" value="large">
+                            <label for="sizeLarge">Large</label>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="form-group">
+                    <label for="pdfUpload">Upload PDF (optional):</label>
+                    <input type="file" id="pdfUpload" accept="application/pdf">
+                    <div id="pdfPreview" class="helper-text"></div>
+                    <div class="helper-text">Or enter a public PDF URL below so the QR (and scanning it on another device) opens the PDF directly.</div>
+                    <input type="text" id="pdfUrlInput" placeholder="https://example.com/your.pdf">
+                    <div class="helper-text">Note: uploading a PDF creates a browser blob URL that works from this browser session only. Use a public URL for cross-device scanning.</div>
+                </div>
+                <button type="submit" class="generate-btn" id="generateBtn" disabled>
+                    🔄 Generate QR Code
+                </button>
+            </form>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <h3>Your QR Code:</h3>
+                <div class="qr-preview">
+                    <canvas id="qrCanvas"></canvas>
+                </div>
+                <button class="download-btn" id="downloadBtn">
+                    💾 Download PNG
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load QR Code Library and Main Script -->
+    <script src="qr-lib.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
